@@ -47,7 +47,10 @@ STL, 3MF oder OBJ über „Öffnen“ wählen.</div>
     <button data-reiter="bericht">Für Claude</button>
   </div>
   <div id="inhalt">
-    <div data-seite="messungen"><ul id="liste"></ul></div>
+    <div data-seite="messungen">
+      <div class="zeile"><button id="loeschenListe" hidden>Messungen löschen</button></div>
+      <ul id="liste"></ul>
+    </div>
     <div data-seite="schnitt" hidden>
       <div class="zeile">
         <label><input type="checkbox" id="schnittAn"> aktiv</label>

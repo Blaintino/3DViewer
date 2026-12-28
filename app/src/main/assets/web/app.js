@@ -473,6 +473,7 @@ function zeigeListe() {
     zeilen.push(Object.assign(document.createElement('li'), { textContent: 'Noch nichts gemessen. Werkzeug wählen und auf das Modell tippen.' }));
   }
   $('liste').replaceChildren(...zeilen);
+  $('loeschenListe').hidden = !punkte.length;
 }
 
 function zeigeBericht() {
@@ -793,7 +794,7 @@ $('schnittWert').addEventListener('change', (e) => {
 $('kasten').onchange = baueHilfen;
 $('gitter').onchange = () => { for (const o of objekte) o.netz.material.wireframe = $('gitter').checked; zeichne(); };
 $('marker').oninput = () => document.documentElement.style.setProperty('--ms', $('marker').value);
-$('loeschen').onclick = () => { loescheMessungen(); zeigeAlles(); };
+$('loeschen').onclick = $('loeschenListe').onclick = () => { loescheMessungen(); zeigeAlles(); };
 $('kopieren').onclick = async () => {
   if (android) android.kopiere($('ausgabe').value);
   else await navigator.clipboard.writeText($('ausgabe').value);
