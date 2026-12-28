@@ -1,0 +1,18 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: #15181c; color: #e8eaed; font: 15px/1.4 system-ui, sans-serif; }
+body { display: flex; flex-direction: column; }
+header select { flex: 0 1 45%; min-width: 0; }
+header, nav { display: flex; gap: 6px; align-items: center; padding: 8px; }
+button, select { font: inherit; color: inherit; background: #2a3038; border: 0; border-radius: 8px; padding: 9px 12px; }
+#name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+nav button { flex: 1; }
+#buehne { position: relative; flex: 1; min-height: 0; touch-action: none; }
+#buehne canvas { display: block; width: 100%; height: 100%; }
+.punkt { position: absolute; width: 22px; height: 22px; margin: -11px; border-radius: 50%; border: 2px solid #15181c; background: #ffb000; color: #15181c; font: bold 12px/18px system-ui; text-align: center; pointer-events: none; }
+#meldung { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; white-space: pre-line; pointer-events: none; }
+#meldung.fehler { color: #ff8a80; }
+footer { height: 185px; padding: 8px 12px 10px; overflow: auto; font-variant-numeric: tabular-nums; font-size: 14px; }
+#hinweise { color: #e0b060; font-size: 13px; }
+#messung { white-space: pre-wrap; user-select: text; margin-top: 4px; }
+#aktionen { display: flex; gap: 6px; margin-top: 6px; }
+[hidden] { display: none !important; }

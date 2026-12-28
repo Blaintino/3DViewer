@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-GqsWfEjHm73zbHa7lGbVXfv95jxypKuCtjd6kntjIRA='; style-src 'self'">
+<title>3DViewer</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<header>
+  <button id="oeffnen">Öffnen</button>
+  <span id="name"></span>
+  <select id="objekt" aria-label="Objekt wählen" hidden></select>
+  <input id="auswahl" type="file" accept=".stl,.3mf" hidden>
+</header>
+<nav>
+  <button data-ansicht="start">Zurücksetzen</button>
+  <button data-ansicht="oben">Oben</button>
+  <button data-ansicht="vorne">Vorne</button>
+  <button data-ansicht="seite">Seite</button>
+</nav>
+<main id="buehne">
+  <div class="punkt" hidden>1</div>
+  <div class="punkt" hidden>2</div>
+  <div id="meldung">Keine Datei geöffnet.
+STL oder 3MF über „Öffnen“ wählen.</div>
+</main>
+<footer>
+  <div id="masse"></div>
+  <div id="hinweise"></div>
+  <div id="messung"></div>
+  <div id="aktionen" hidden><button id="kopieren">Kopieren</button><button id="loeschen">Punkte löschen</button></div>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
