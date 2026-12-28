@@ -57,3 +57,7 @@ Reicht der Lader nicht: Optionen mit Aufwand nennen und entscheiden lassen. Zum 
 - Abmessungen und ein gemessener Abstand stimmen mit Slicer bzw. CAD überein
 - „Öffnen mit“ funktioniert aus dem Dateimanager, auch bei bereits laufender App
 - Ein Update über Obtainium installiert ohne vorherige Deinstallation
+
+## Lizenz
+
+[GPL-3.0](LICENSE). Verwendete Bibliotheken behalten ihre eigenen Lizenzhinweise.
