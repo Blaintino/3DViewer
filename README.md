@@ -2,7 +2,9 @@
 
 Kleine Android-App zum Ansehen und Vermessen von STL- und 3MF-Dateien aus dem 3D-Druck.
 
-**Stand:** Erste Version gebaut, im Emulator (API 37) geprüft. Noch kein Release, auf dem S26 Ultra und mit echtem S Pen ungetestet.
+**Stand:** Erste Version gebaut, im Emulator (API 37) geprüft. Auf dem S26 Ultra und mit echtem S Pen noch ungetestet.
+
+**Installieren:** in [Obtainium](https://obtainium.imranr.dev/) `https://github.com/Blaintino/3DViewer` als App-Quelle hinzufügen (kein Token, kein Filter).
 
 - Paketname: `de.blaintino.viewer3d`
 - Zielgerät: Galaxy S26 Ultra
