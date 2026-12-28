@@ -34,9 +34,6 @@ li { background: #1f242a; border-radius: 8px; padding: 6px 8px; }
 li .kopf { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
 li .weg { background: none; font-size: 20px; min-height: 32px; padding: 0 8px; color: #9aa3ad; }
 li input[type=text] { width: 100%; padding: 8px; margin-top: 4px; }
-/* Keine Stifteingabe: Chromium startet die Handschrifterkennung nur, wenn touch-action
-   Schwenken in alle Richtungen erlaubt. pan-y sperrt sie, der Finger scrollt weiter. */
-input[type=text], input[type=number] { touch-action: pan-y; }
 .zeile { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; }
 .zeile label, #objekte label { display: flex; gap: 6px; align-items: center; min-height: 36px; }
 input[type=checkbox] { width: 20px; height: 20px; accent-color: #ff5a1f; }
