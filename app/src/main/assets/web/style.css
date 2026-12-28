@@ -18,7 +18,7 @@ header { grid-area: kopf; display: flex; gap: 6px; align-items: center; padding:
 #ziel.fang { border-radius: 4px; }
 #meldung { inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; white-space: pre-line; }
 #meldung.fehler { color: #ff8a80; }
-#hud { left: 8px; right: 8px; bottom: 8px; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+#hud { left: 8px; right: 64px; bottom: 8px; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
 .chip { background: rgba(32, 37, 44, .92); border-radius: 6px; padding: 3px 8px; font-size: 13px; font-variant-numeric: tabular-nums; }
 nav { grid-area: werkzeuge; display: grid; grid-template-columns: repeat(6, 1fr) ; gap: 4px; padding: 6px 8px 0; }
 nav button { padding: 4px 0; font-size: 13px; }
@@ -52,3 +52,7 @@ dd { text-align: right; }
   body { grid-template-rows: auto 1fr auto; grid-template-columns: 1fr 340px; grid-template-areas: "kopf panel" "buehne panel" "werkzeuge panel"; }
   nav { padding-bottom: 6px; }
 }
+/* Vollbild: nur Kopfzeile und Modell */
+#menue { grid-area: buehne; align-self: end; justify-self: end; z-index: 1; margin: 8px; width: 48px; min-height: 48px; padding: 0; font-size: 22px; }
+body.voll { grid-template-rows: auto 1fr; grid-template-columns: 100%; grid-template-areas: "kopf" "buehne"; }
+body.voll nav, body.voll #panel { display: none; }

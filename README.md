@@ -14,6 +14,7 @@ Kleine Android-App zum Ansehen und Vermessen von STL- und 3MF-Dateien aus dem 3D
 ## Bedienung
 
 - **Öffnen:** STL (binär/ASCII), 3MF, OBJ; über „Öffnen“, „Öffnen mit“ aus dem Dateimanager oder „Teilen“ aus einer anderen App
+- **Nur Modell:** ⤢ unten rechts in der Ansicht blendet Werkzeuge und Reiter aus und wieder ein
 - **Farben:** unter „Modell“ auf das Farbfeld eines Objekts tippen, um es für die Anzeige umzufärben (die Datei bleibt unverändert)
 - **Speichern:** Wurde die Datei von einer anderen App übergeben, legt „Speichern“ eine Kopie an einem selbst gewählten Ort ab
 - **S Pen:** schwebend oder aufgesetzt zielen, beim Abheben wird der Punkt gesetzt. Sobald ein Stift erkannt ist, dreht der Finger nur noch (umschaltbar unter Modell → „Finger misst“). Mit dem Werkzeug „Drehen“ dreht auch der Stift.

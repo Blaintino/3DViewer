@@ -89,12 +89,22 @@ new ResizeObserver(() => {
   const { clientWidth: b, clientHeight: h } = buehne;
   if (!b || !h) return;
   renderer.setSize(b, h, false);
+  // Abstand mit dem Seitenverhältnis anpassen: Das Modell behält seinen Platz im Bild,
+  // Drehung und Zoom bleiben (Menüs ein/aus, Handy drehen)
+  const faktor = einpassen(b / h) / einpassen(kamera.aspect);
+  kamera.position.sub(steuerung.target).multiplyScalar(faktor).add(steuerung.target);
   kamera.aspect = b / h;
   kamera.updateProjectionMatrix();
   liniengroesse.set(b, h);
   for (const k of schnittbild.children) if (k.material.isLineMaterial) k.material.resolution.copy(liniengroesse);
   zeichne();
 }).observe(buehne);
+
+/** Kameraabstand je Kugelradius, damit die Kugel ganz ins Bild passt. */
+function einpassen(seitenverhaeltnis) {
+  const halb = THREE.MathUtils.degToRad(kamera.fov / 2);
+  return 1 / Math.sin(Math.min(halb, Math.atan(Math.tan(halb) * seitenverhaeltnis)));
+}
 
 function grenzen(liste = sichtbare()) {
   const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
@@ -115,8 +125,7 @@ const RICHTUNGEN = {
 function setzeKamera(ziel, richtung, oben = [0, 0, 1]) {
   const { groesse } = grenzen();
   const radius = Math.max(Math.hypot(...groesse) / 2, 0.01);
-  const halb = THREE.MathUtils.degToRad(kamera.fov / 2);
-  const abstand = (radius / Math.sin(Math.min(halb, Math.atan(Math.tan(halb) * kamera.aspect)))) * 1.05;
+  const abstand = radius * einpassen(kamera.aspect) * 1.05;
   steuerung.dispose(); // neue Steuerung: kein Nachlauf, neue Hochachse
   kamera.up.set(...oben);
   kamera.position.copy(ziel).addScaledVector(new THREE.Vector3(...richtung).normalize(), abstand);
@@ -816,6 +825,11 @@ $('auswahl').onchange = (e) => {
 };
 $('ansicht').onchange = (e) => { ansicht(e.target.value); e.target.value = ''; };
 $('zurueck').onclick = () => ansicht('start');
+$('menue').onclick = () => {
+  const voll = document.body.classList.toggle('voll');
+  $('menue').setAttribute('aria-pressed', voll);
+  $('menue').ariaLabel = voll ? 'Menüs einblenden' : 'Menüs ausblenden';
+};
 $('werkzeuge').addEventListener('click', (e) => {
   const knopf = e.target.closest('[data-werkzeug]');
   if (!knopf) return;
