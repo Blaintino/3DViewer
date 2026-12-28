@@ -15,6 +15,7 @@ import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.FrameLayout
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.IntentCompat
@@ -23,6 +24,8 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.webkit.WebViewAssetLoader
 import org.json.JSONObject
 import java.io.ByteArrayInputStream
+import java.io.File
+import kotlin.concurrent.thread
 
 private const val DOMAIN = WebViewAssetLoader.DEFAULT_DOMAIN
 private const val START = "https://$DOMAIN/assets/web/index.html"
@@ -38,8 +41,19 @@ class MainActivity : ComponentActivity() {
     @Volatile private var datei: Uri? = null
     @Volatile private var nummer = 0
 
+    /** Wurde die Datei von einer anderen App übergeben? Dann bietet die Seite „Speichern“ an. */
+    private var vonAussen = false
+
+    private val speicherziel = registerForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { ziel ->
+        val quelle = datei
+        if (ziel != null && quelle != null) speichereNach(quelle, ziel)
+    }
+
     private val auswahl = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) oeffne(uri)
+        if (uri != null) {
+            vonAussen = false
+            oeffne(uri)
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -51,18 +65,24 @@ class MainActivity : ComponentActivity() {
             WindowInsetsCompat.CONSUMED
         }
         setContentView(rahmen)
-        datei = savedInstanceState?.getString("datei")?.let(Uri::parse) ?: ausIntent(intent)
+        val gemerkt = savedInstanceState?.getString("datei")?.let(Uri::parse)
+        datei = gemerkt ?: ausIntent(intent)
+        vonAussen = if (gemerkt != null) savedInstanceState?.getBoolean("vonAussen") == true else datei != null
         starteWebView()
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        ausIntent(intent)?.let(::oeffne)
+        ausIntent(intent)?.let {
+            vonAussen = true
+            oeffne(it)
+        }
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         datei?.let { outState.putString("datei", it.toString()) }
+        outState.putBoolean("vonAussen", vonAussen)
     }
 
     override fun onDestroy() {
@@ -106,8 +126,29 @@ class MainActivity : ComponentActivity() {
             view.evaluateJavascript("window.zeigeFehler(${JSONObject.quote("$name ist größer als 200 MB und für die App zu groß.")})", null)
             return
         }
-        val auftrag = JSONObject().put("name", name).put("nummer", nummer)
+        val auftrag = JSONObject().put("name", name).put("nummer", nummer).put("speicherbar", vonAussen)
         view.evaluateJavascript("window.oeffne($auftrag)", null)
+    }
+
+    private fun anzeigename(uri: Uri): String? = runCatching {
+        contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use {
+            if (it.moveToFirst()) it.getString(0) else null
+        }
+    }.getOrNull()
+
+    /** Kopiert erst in den Cache: So bleibt die Quelle heil, falls Quelle und Ziel dieselbe Datei sind. */
+    private fun speichereNach(quelle: Uri, ziel: Uri) {
+        thread {
+            val zwischen = File(cacheDir, "speichern.tmp")
+            val ok = runCatching {
+                contentResolver.openInputStream(quelle)!!.use { ein -> zwischen.outputStream().use { ein.copyTo(it) } }
+                contentResolver.openOutputStream(ziel, "wt")!!.use { aus -> zwischen.inputStream().use { it.copyTo(aus) } }
+            }.isSuccess
+            zwischen.delete()
+            runOnUiThread {
+                Toast.makeText(applicationContext, if (ok) "Gespeichert" else "Speichern fehlgeschlagen", Toast.LENGTH_SHORT).show()
+            }
+        }
     }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -170,6 +211,11 @@ class MainActivity : ComponentActivity() {
 
         @JavascriptInterface
         fun waehleDatei() = runOnUiThread { auswahl.launch(arrayOf("*/*")) }
+
+        @JavascriptInterface
+        fun speichere() = runOnUiThread {
+            datei?.let { speicherziel.launch(anzeigename(it) ?: "Modell.3mf") }
+        }
 
         @JavascriptInterface
         fun kopiere(text: String) = runOnUiThread {

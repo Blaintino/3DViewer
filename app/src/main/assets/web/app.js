@@ -753,10 +753,14 @@ const holeAdresse = (adresse) => async () => {
 };
 
 // Von der App aufgerufen
-window.oeffne = ({ name, nummer }) => lade(name, holeAdresse(`/datei/${nummer}`));
+window.oeffne = ({ name, nummer, speicherbar }) => {
+  $('speichern').hidden = !speicherbar; // nur für Dateien, die eine andere App übergeben hat
+  lade(name, holeAdresse(`/datei/${nummer}`));
+};
 window.zeigeFehler = fehler;
 
 // ---------- Bedienelemente ----------
+$('speichern').onclick = () => android.speichere();
 $('oeffnen').onclick = () => (android ? android.waehleDatei() : $('auswahl').click());
 $('auswahl').onchange = (e) => {
   const datei = e.target.files[0];
