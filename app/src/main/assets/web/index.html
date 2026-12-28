@@ -12,27 +12,73 @@
 <header>
   <button id="oeffnen">Öffnen</button>
   <span id="name"></span>
-  <select id="objekt" aria-label="Objekt wählen" hidden></select>
-  <input id="auswahl" type="file" accept=".stl,.3mf" hidden>
+  <select id="ansicht" aria-label="Ansicht">
+    <option value="" selected disabled>Ansicht</option>
+    <option value="start">Schräg</option><option value="oben">Oben</option><option value="vorne">Vorne</option>
+    <option value="rechts">Rechts</option><option value="links">Links</option><option value="hinten">Hinten</option><option value="unten">Unten</option>
+  </select>
+  <button id="zurueck" aria-label="Ansicht zurücksetzen">⌂</button>
+  <input id="auswahl" type="file" accept=".stl,.3mf,.obj" hidden>
 </header>
-<nav>
-  <button data-ansicht="start">Zurücksetzen</button>
-  <button data-ansicht="oben">Oben</button>
-  <button data-ansicht="vorne">Vorne</button>
-  <button data-ansicht="seite">Seite</button>
-</nav>
 <main id="buehne">
-  <div class="punkt" hidden>1</div>
-  <div class="punkt" hidden>2</div>
+  <div id="marken"></div>
+  <div id="ziel" hidden></div>
   <div id="meldung">Keine Datei geöffnet.
-STL oder 3MF über „Öffnen“ wählen.</div>
+STL, 3MF oder OBJ über „Öffnen“ wählen.</div>
+  <div id="hud"><span id="werkzeughinweis" class="chip" hidden></span><span id="cursor" class="chip" hidden></span><span id="masse" class="chip" hidden></span></div>
 </main>
-<footer>
-  <div id="masse"></div>
-  <div id="hinweise"></div>
-  <div id="messung"></div>
-  <div id="aktionen" hidden><button id="kopieren">Kopieren</button><button id="loeschen">Punkte löschen</button></div>
-</footer>
+<nav id="werkzeuge">
+  <button data-werkzeug="punkt" aria-pressed="true">Punkt</button>
+  <button data-werkzeug="abstand">Abstand</button>
+  <button data-werkzeug="winkel">Winkel</button>
+  <button data-werkzeug="kreis">Kreis</button>
+  <button data-werkzeug="flaeche">Fläche</button>
+  <button data-werkzeug="drehen">Drehen</button>
+  <select id="fang" aria-label="Fangen">
+    <option value="auto">Fang: auto</option><option value="flaeche">Fang: Fläche</option><option value="ecke">Fang: Ecke</option><option value="kante">Fang: Kante</option>
+  </select>
+  <button id="rueck" aria-label="Letzten Schritt zurücknehmen">↶</button>
+</nav>
+<section id="panel">
+  <div id="reiter">
+    <button data-reiter="messungen" aria-selected="true">Messungen</button>
+    <button data-reiter="schnitt">Schnitt</button>
+    <button data-reiter="modell">Modell</button>
+    <button data-reiter="bericht">Für Claude</button>
+  </div>
+  <div id="inhalt">
+    <div data-seite="messungen"><ul id="liste"></ul></div>
+    <div data-seite="schnitt" hidden>
+      <div class="zeile">
+        <label><input type="checkbox" id="schnittAn"> aktiv</label>
+        <select id="schnittAchse" aria-label="Achse"><option value="2">Z</option><option value="0">X</option><option value="1">Y</option></select>
+        <label><input type="checkbox" id="schnittSeite"> Seite tauschen</label>
+        <label><input type="checkbox" id="schnitt2d"> 2D-Ansicht</label>
+      </div>
+      <div class="zeile">
+        <input type="range" id="schnittRegler" min="0" max="1" step="0.001" value="0.5" aria-label="Schnitthöhe">
+        <input type="number" id="schnittWert" step="0.1" inputmode="decimal" aria-label="Schnittwert in mm">
+      </div>
+      <p id="schnittInfo" class="klein">Schneidet das Modell und listet die Konturen.</p>
+      <ul id="konturen"></ul>
+    </div>
+    <div data-seite="modell" hidden>
+      <div id="objekte"></div>
+      <dl id="info"></dl>
+      <div class="zeile">
+        <label><input type="checkbox" id="kasten"> Bounding Box</label>
+        <label><input type="checkbox" id="gitter"> Drahtgitter</label>
+        <label><input type="checkbox" id="finger" checked> Finger misst</label>
+      </div>
+      <div class="zeile"><span>Markergröße</span><input type="range" id="marker" min="0.7" max="2" step="0.1" value="1" aria-label="Markergröße"></div>
+      <p id="hinweise" class="klein"></p>
+    </div>
+    <div data-seite="bericht" hidden>
+      <div class="zeile"><button id="kopieren">Kopieren</button><button id="teilen">Teilen</button><button id="loeschen">Messungen löschen</button></div>
+      <textarea id="ausgabe" readonly aria-label="Bericht"></textarea>
+    </div>
+  </div>
+</section>
 <script type="module" src="app.js"></script>
 </body>
 </html>

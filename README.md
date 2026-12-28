@@ -2,16 +2,46 @@
 
 Kleine Android-App zum Ansehen und Vermessen von STL- und 3MF-Dateien aus dem 3D-Druck.
 
-**Stand:** Planung. Es gibt noch keinen Code und kein Release.
+**Stand:** Erste Version gebaut, im Emulator (API 37) geprüft. Noch kein Release, auf dem S26 Ultra und mit echtem S Pen ungetestet.
 
 - Paketname: `de.blaintino.viewer3d`
 - Zielgerät: Galaxy S26 Ultra
 - Verteilung: GitHub-Releases, Installation und Updates mit Obtainium
 - Slicer für die 3MF-Testdateien: Bambu Studio
 
+## Bedienung
+
+- **Öffnen:** STL (binär/ASCII), 3MF, OBJ; über „Öffnen“ oder „Öffnen mit“ aus dem Dateimanager
+- **S Pen:** schwebend oder aufgesetzt zielen, beim Abheben wird der Punkt gesetzt. Sobald ein Stift erkannt ist, dreht der Finger nur noch (umschaltbar unter Modell → „Finger misst“). Mit dem Werkzeug „Drehen“ dreht auch der Stift.
+- **Werkzeuge:** Punkt, Abstand, Winkel, Kreis aus 3 Punkten, ebene Fläche; Fang auf Ecke, Kante oder Fläche
+- **Schnitt:** entlang X, Y oder Z mit Konturliste, Lochdurchmessern und 2D-Ansicht
+- **Für Claude:** Bericht mit Punkten, Notizen und Maßen kopieren oder teilen, im Format des Mesh-Messwerkzeugs
+
+## Bauen und testen
+
+```bash
+npm test
+```
+
+```bash
+./gradlew assembleDebug
+```
+
+`node werkzeuge/testdaten.js` erzeugt die Dateien in `testdaten/`. Das Release läuft nur von Hand über den Workflow „Release“.
+
+## Bibliotheken
+
+three.js 0.188.0 (MIT) und fflate 0.8.4 (MIT) liegen mit Lizenztext unter `app/src/main/assets/web/vendor/`; AndroidX (Apache-2.0). STL-, OBJ- und 3MF-Leser sind selbst geschrieben.
+
+## Grenzen
+
+- Bemalte Flächen (Farbpinsel im Slicer) und Texturen werden nicht angezeigt
+- Negativteile und Modifikatoren werden ausgeblendet, nicht abgezogen
+- Höchstens 200 MB Dateigröße und 3 Millionen Dreiecke
+
 ## Technik
 
-- Kotlin-App mit einer Activity und WebView, Anzeige mit three.js (STLLoader, 3MFLoader, OrbitControls)
+- Kotlin-App mit einer Activity und WebView, Anzeige mit three.js (Darstellung und OrbitControls; eigene Leser)
 - Alle Web-Dateien mit fester Version in der APK, kein CDN; Laden über `WebViewAssetLoader`
 - Keine INTERNET- und keine Speicherberechtigung; Dateien über „Öffnen mit“ (content-URI) und die System-Dateiauswahl. Das zusammengeführte Manifest der Release-APK wird darauf geprüft.
 - minSdk 28, targetSdk aktuell
@@ -28,19 +58,9 @@ Kleine Android-App zum Ansehen und Vermessen von STL- und 3MF-Dateien aus dem 3D
 
 Nicht Teil von Version 1: Bearbeiten, Slicen, STEP.
 
-## Zuerst klären: 3MF-Kompatibilität
-
-Vor dem App-Gerüst mit echten Dateien testen, ob der gewählte three.js-Stand sie vollständig lädt: Production Extension (Objekte in separaten `.model`-Dateien), Baugruppen, Transformationen, Einheiten, Farben.
-
-- <https://threejs.org/docs/pages/ThreeMFLoader.html>
-- <https://discourse.threejs.org/t/why-my-3mf-model-can-not-load-and-render-by-threemfloader-and-report-a-error-pls-help/73336> (Forenbeitrag, Stand möglicherweise veraltet)
-
-Reicht der Lader nicht: Optionen mit Aufwand nennen und entscheiden lassen.
-
-Es wird kein Code aus anderen Programmen übernommen; die App wird selbst neu aufgebaut.
-
 ## Arbeitsweise
 
+- Es wird kein Code aus anderen Programmen übernommen (Bibliotheken sind erlaubt)
 - Zuerst ein kurzer Plan, Code erst nach ausdrücklicher Freigabe
 - Vor dem ersten Code-Push und vor jedem Release nachfragen
 - Aussagen zu Bibliotheken und APIs an der offiziellen Dokumentation prüfen und die Quelle nennen

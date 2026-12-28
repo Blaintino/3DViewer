@@ -171,5 +171,12 @@ class MainActivity : ComponentActivity() {
         fun kopiere(text: String) = runOnUiThread {
             getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Messung", text))
         }
+
+        /** Gibt den Bericht an eine andere App weiter, z. B. an die Claude-App. */
+        @JavascriptInterface
+        fun teile(text: String) = runOnUiThread {
+            val senden = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
+            startActivity(Intent.createChooser(senden, null))
+        }
     }
 }

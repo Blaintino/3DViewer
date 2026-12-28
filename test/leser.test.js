@@ -84,3 +84,8 @@ test('defekte und fremde Dateien geben eine verständliche Meldung', () => {
     assert.throws(() => lese(daten), DateiFehler, name);
   }
 });
+
+test('OBJ', () => {
+  const obj = new TextEncoder().encode('# x\nv 0 0 0\nv 4 0 0\nv 4 3 0\nv 0 3 0\nf 1/1 2/2 3/3 4/4\n');
+  assert.deepEqual(grenzen(lese(obj).objekte[0]).groesse, [4, 3, 0]);
+});
