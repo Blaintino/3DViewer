@@ -35,7 +35,9 @@ Vor dem App-Gerüst mit echten Dateien testen, ob der gewählte three.js-Stand s
 - <https://threejs.org/docs/pages/ThreeMFLoader.html>
 - <https://discourse.threejs.org/t/why-my-3mf-model-can-not-load-and-render-by-threemfloader-and-report-a-error-pls-help/73336> (Forenbeitrag, Stand möglicherweise veraltet)
 
-Reicht der Lader nicht: Optionen mit Aufwand nennen und entscheiden lassen. Zum Vergleich (MIT): 3MF-Lader in C++ unter <https://github.com/Prj-m/fstl-e-android> (`src/core/loader.cpp`); bei Übernahme von Code den Lizenzhinweis beibehalten.
+Reicht der Lader nicht: Optionen mit Aufwand nennen und entscheiden lassen.
+
+Es wird kein Code aus anderen Programmen übernommen; die App wird selbst neu aufgebaut.
 
 ## Arbeitsweise
 
