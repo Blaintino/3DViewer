@@ -151,6 +151,7 @@ function leere() {
     o.netz.material.dispose();
   }
   objekte = [];
+  farbwahl = null;
   schnitt = null;
   $('schnittAn').checked = $('schnitt2d').checked = false;
   loescheMessungen();
@@ -193,20 +194,66 @@ function zeigeModell(modell) {
   ansicht('start');
 }
 
+// Ersatzfarben für schlecht sichtbare Teile; Orange fehlt, weil es die Messungen markiert
+const FARBEN = [['Hellgrau', '#b0bac6'], ['Weiß', '#ffffff'], ['Gelb', '#ffd54f'], ['Grün', '#66bb6a'],
+  ['Blau', '#4fc3f7'], ['Pink', '#f06292']];
+let farbwahl = null; // Objekt mit offener Farbauswahl, oder 'alle'
+
+const dateifarbe = (o) => (o.farben ? `rgb(${o.farben.slice(0, 3).join(',')})` : '#b0bac6');
+
+function faerbe(o, farbe) {
+  o.ersatz = farbe;
+  const m = o.netz.material;
+  m.vertexColors = !farbe && !!o.farben;
+  m.color.set(farbe ?? (o.farben ? 0xffffff : 0xb0bac6));
+  m.needsUpdate = true;
+}
+
+function knopfFarbe(name, farbe, onclick) {
+  const k = Object.assign(document.createElement('button'), { className: 'farbe', title: name, ariaLabel: name });
+  k.style.background = farbe;
+  k.onclick = onclick;
+  return k;
+}
+
+function farbzeile(ziele) {
+  const waehle = (farbe) => {
+    for (const o of ziele) faerbe(o, farbe);
+    farbwahl = null;
+    zeigeObjekte();
+    zeichne();
+  };
+  const zeile = Object.assign(document.createElement('div'), { className: 'zeile palette' });
+  const original = Object.assign(document.createElement('button'), { textContent: 'Original' });
+  original.onclick = () => waehle(null);
+  zeile.append(original, ...FARBEN.map(([name, f]) => knopfFarbe(name, f, () => waehle(f))));
+  return zeile;
+}
+
 function zeigeObjekte() {
-  $('objekte').replaceChildren(...objekte.map((o) => {
+  const klappe = (ziel) => () => {
+    farbwahl = farbwahl === ziel ? null : ziel;
+    zeigeObjekte();
+  };
+  const zeilen = objekte.flatMap((o) => {
+    const zeile = Object.assign(document.createElement('div'), { className: 'objekt' });
     const label = document.createElement('label');
     const haken = Object.assign(document.createElement('input'), { type: 'checkbox', checked: o.sichtbar });
-    const farbe = Object.assign(document.createElement('span'), { className: 'farbe' });
-    farbe.style.background = o.farben ? `rgb(${o.farben.slice(0, 3).join(',')})` : '#b0bac6';
     haken.onchange = () => {
       o.sichtbar = haken.checked;
       nachSichtwechsel();
       ansicht('start');
     };
-    label.append(haken, farbe, o.name);
-    return label;
-  }));
+    label.append(haken, o.name);
+    zeile.append(knopfFarbe(`Farbe von ${o.name} ändern`, o.ersatz ?? dateifarbe(o), klappe(o)), label);
+    return farbwahl === o ? [zeile, farbzeile([o])] : [zeile];
+  });
+  if (objekte.length > 1) {
+    const alle = Object.assign(document.createElement('button'), { textContent: 'Alle einfärben' });
+    alle.onclick = klappe('alle');
+    zeilen.push(alle, ...(farbwahl === 'alle' ? [farbzeile(objekte)] : []));
+  }
+  $('objekte').replaceChildren(...zeilen);
 }
 
 function nachSichtwechsel() {

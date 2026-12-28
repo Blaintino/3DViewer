@@ -41,7 +41,9 @@ input[type=range] { flex: 1; min-height: 40px; accent-color: #ff5a1f; }
 input[type=number] { width: 96px; padding: 8px; }
 textarea { width: 100%; height: 120px; padding: 8px; font: 12px/1.4 ui-monospace, monospace; }
 .klein { font-size: 13px; color: #9aa3ad; margin-bottom: 6px; white-space: pre-line; }
-.farbe { width: 14px; height: 14px; border-radius: 3px; flex: none; }
+.objekt { display: flex; gap: 8px; align-items: center; margin-bottom: 4px; }
+button.farbe { width: 40px; min-height: 40px; padding: 0; flex: none; border: 2px solid #9aa3ad; }
+.palette { margin-top: 2px; }
 dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 6px 0; }
 dt { color: #9aa3ad; }
 dd { text-align: right; }
